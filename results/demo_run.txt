@@ -1,0 +1,36 @@
+$ python -m job_hunt_swarm.cli demo
+Session 1: fresh blackboard at state/blackboard.json
+  [scout]   collected: AI/ML Intern @ Acme Cloud (sample) (Bengaluru)
+  [scout]   collected: Associate Engineer, IT Systems @ Northwind Semiconductors (sample) (Bengaluru)
+  [scout]   collected: Senior Backend Engineer @ Globex (sample) (Hyderabad)
+  [matcher] AI/ML Intern @ Acme Cloud (sample): 100/100  (matched: python, generative ai, llm, rag, sql; missing: none)
+  [tracker] -> shortlisted: Apply to Acme Cloud (sample) and tailor resume bullets to matched skills
+  [matcher] Associate Engineer, IT Systems @ Northwind Semiconductors (sample): 75/100  (matched: linux, python; missing: windows server, networking)
+  [tracker] -> shortlisted: Apply to Northwind Semiconductors (sample) and tailor resume bullets to matched skills
+  [matcher] Senior Backend Engineer @ Globex (sample): 0/100  (matched: none; missing: java, kubernetes, kafka)
+  [tracker] -> skipped: Skip Globex (sample) for now; revisit if profile changes
+State saved: 11 typed entries. Close everything — run `resume` later and the swarm picks up here.
+
+$ python -m job_hunt_swarm.cli resume   # a later session, state reloaded from disk
+Session 2: reloaded blackboard — 3 roles, 11 entries from earlier session(s).
+Pending actions carried over:
+  - [shortlisted] Apply to Acme Cloud (sample) and tailor resume bullets to matched skills
+  - [shortlisted] Apply to Northwind Semiconductors (sample) and tailor resume bullets to matched skills
+  [scout]   collected new posting: Full-Stack Developer (Fresher) @ Initech (sample)
+  [matcher] Full-Stack Developer (Fresher) @ Initech (sample): 85/100  (matched: react, node, javascript; missing: postgresql)
+  [tracker] -> shortlisted: Apply to Initech (sample) and tailor resume bullets to matched skills
+State saved again — nothing from session 1 was recomputed or lost.
+
+$ python -m job_hunt_swarm.cli status
+SCORE  STATUS        ROLE / NEXT ACTION
+100    shortlisted   AI/ML Intern @ Acme Cloud (sample) (Bengaluru, internship)
+                     -> Apply to Acme Cloud (sample) and tailor resume bullets to matched skills
+85     shortlisted   Full-Stack Developer (Fresher) @ Initech (sample) (Remote, fresher)
+                     -> Apply to Initech (sample) and tailor resume bullets to matched skills
+75     shortlisted   Associate Engineer, IT Systems @ Northwind Semiconductors (sample) (Bengaluru, entry-level)
+                     -> Apply to Northwind Semiconductors (sample) and tailor resume bullets to matched skills
+0      skipped       Senior Backend Engineer @ Globex (sample) (Hyderabad, 5+ years)
+                     -> Skip Globex (sample) for now; revisit if profile changes
+
+$ python -m job_hunt_swarm.cli export
+Wrote results/tracker.html — open it in a browser for the screenshot.
